@@ -1,13 +1,15 @@
 # backend/app/core/config.py
 
-from pydantic_settings import BaseSettings
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
     # Database
-    DB_NAME: str
-    DB_USER: str
-    DB_PASSWORD: str
     DATABASE_URL: str
 
     # Auth
@@ -17,9 +19,5 @@ class Settings(BaseSettings):
 
     # Frontend
     FRONTEND_URL: str = "http://localhost:5173"
-
-    class Config:
-        env_file = "../.env"
-
 
 settings = Settings()
