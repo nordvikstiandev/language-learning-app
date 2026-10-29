@@ -26,3 +26,8 @@ class UserRead(UserBase):
     id: uuid.UUID
     created_at: datetime
     last_login: datetime | None
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
