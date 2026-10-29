@@ -1,9 +1,18 @@
 # Language Learning App
 A full stack Language vocabulary learning app built with
-React, Tailwind, FastAPI, PostgreSQL and AWS.
+React, Python, Tailwind, FastAPI, PostgreSQL and AWS.
 
 
+Frontend:
+React
+Tailwind
 
-Infrastructure 
+Backend:
+Python
+FastAPI
+PostgresSQL
 
+Alembic
+
+Infrastructure:
 Terraform will be used to setup AWS cloud infrastructure later. 
