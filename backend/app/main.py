@@ -5,8 +5,8 @@ from app.routers import decks, cards, review, users
 from app.core.config import settings
 
 app = FastAPI(
-    title="Japanese Learning App API",
-    description="Backend API for Japanese learning app",
+    title="Language Learning App API",
+    description="Backend API for Language learning app",
     version="0.1.0",
 )
 
@@ -28,7 +28,7 @@ app.include_router(users.router, prefix="/users", tags=["Users"])
 
 @app.get("/")
 def read_root():
-    return {"message": "Japanese Learning App API is running"}
+    return {"message": "Language Learning App API is running"}
 
 
 @app.get("/health")
