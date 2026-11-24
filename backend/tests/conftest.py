@@ -59,6 +59,29 @@ def client(db):
 
 
 @pytest.fixture
+def make_auth_headers(client):
+    """Register and log in a user, returning headers for authenticated requests."""
+
+    def make(username="learner"):
+        password = "password123"
+        client.post(
+            "/users/register",
+            json={"username": username, "email": f"{username}@example.com", "password": password},
+        )
+        token = client.post(
+            "/users/login", data={"username": username, "password": password}
+        ).json()["access_token"]
+        return {"Authorization": f"Bearer {token}"}
+
+    return make
+
+
+@pytest.fixture
+def auth_headers(make_auth_headers):
+    return make_auth_headers()
+
+
+@pytest.fixture
 def deck_payload():
     return {
         "title": "JLPT N5 Vocabulary",
