@@ -15,9 +15,8 @@ if TYPE_CHECKING:
 class ReviewLog(Base):
     __tablename__ = "review_logs"
     __table_args__ = (
-        CheckConstraint("quality BETWEEN 0 AND 5", name="ck_review_logs_quality"),
-        # "Which cards are due for this user?" is the hottest query in the app
-        Index("ix_review_logs_user_next_review", "user_id", "next_review_at"),
+        CheckConstraint("rating BETWEEN 1 AND 4", name="ck_review_logs_rating"),
+        Index("ix_review_logs_user_reviewed_at", "user_id", "reviewed_at"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -27,14 +26,12 @@ class ReviewLog(Base):
     card_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("cards.id", ondelete="CASCADE"), index=True
     )
-    quality: Mapped[int]
-    ease_factor: Mapped[float]
-    interval_days: Mapped[int]
-    repetitions: Mapped[int]
+    rating: Mapped[int]  # fsrs.Rating: 1 = Again, 2 = Hard, 3 = Good, 4 = Easy
     reviewed_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
-    next_review_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    review_duration_ms: Mapped[int | None]
 
     user: Mapped["User"] = relationship(back_populates="review_logs")
     card: Mapped["Card"] = relationship(back_populates="review_logs")
+
