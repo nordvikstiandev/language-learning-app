@@ -1,16 +1,17 @@
 import { useState } from "react"
 
-import { Button } from "@/components/ui/button"
 import type { Kana, KanaScript } from "@/data/kana"
 
 import { KanaSession, type KanaResult } from "./kana-session"
 import { KanaSetup } from "./kana-setup"
+import { KanaSummary } from "./kana-summary"
 
 // Which screen is showing, plus the data that screen needs
 type Phase =
   | { name: "setup" }
   | { name: "practice"; kana: Kana[]; sessionId: number }
-  | { name: "summary"; results: KanaResult[] }
+  // kana is kept so "Practice again" can rerun the same set
+  | { name: "summary"; kana: Kana[]; results: KanaResult[] }
 
 export function KanaPractice({ script }: { script: KanaScript }) {
   const [phase, setPhase] = useState<Phase>({ name: "setup" })
@@ -24,22 +25,20 @@ export function KanaPractice({ script }: { script: KanaScript }) {
       <KanaSession
         key={phase.sessionId}
         kana={phase.kana}
-        onFinish={(results) => setPhase({ name: "summary", results })}
+        onFinish={(results) => setPhase({ name: "summary", kana: phase.kana, results })}
         onQuit={() => setPhase({ name: "setup" })}
       />
     )
   }
 
   if (phase.name === "summary") {
-    // Temporary: replaced by the summary screen in the next step
-    const score = phase.results.filter((result) => result.correct).length
     return (
-      <div className="space-y-4">
-        <p>
-          {score} / {phase.results.length} correct
-        </p>
-        <Button onClick={() => setPhase({ name: "setup" })}>Back to setup</Button>
-      </div>
+      <KanaSummary
+        results={phase.results}
+        onPracticeMissed={startPractice}
+        onPracticeAgain={() => startPractice(phase.kana)}
+        onChangeSelection={() => setPhase({ name: "setup" })}
+      />
     )
   }
 
