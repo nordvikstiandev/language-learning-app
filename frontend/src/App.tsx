@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router"
 
 import { AppLayout } from "@/components/layout/app-layout"
+import { HOME_PATH } from "@/lib/navigation"
 import { FlashcardsPage } from "@/pages/flashcards-page"
 import { HiraganaPage } from "@/pages/hiragana-page"
 import { KanjiPage } from "@/pages/kanji-page"
@@ -14,7 +15,7 @@ export default function App() {
     <Routes>
       {/* Every page shares the layout: top bar, sidebar / bottom tabs */}
       <Route element={<AppLayout />}>
-        <Route index element={<Navigate to="/flashcards" replace />} />
+        <Route index element={<Navigate to={HOME_PATH} replace />} />
         <Route path="flashcards" element={<FlashcardsPage />} />
         <Route path="kanji" element={<KanjiPage />} />
         <Route path="hiragana" element={<HiraganaPage />} />
