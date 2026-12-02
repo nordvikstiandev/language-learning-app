@@ -65,13 +65,31 @@ export function KanaSetup({ script, onStart }: KanaSetupProps) {
         </Toggle>
       </div>
 
-      {/* Preview of exactly what will be practiced */}
-      <p
-        className="min-h-16 font-jp text-2xl leading-relaxed tracking-widest break-all text-muted-foreground"
-        aria-label="Selected characters"
-      >
-        {selectedKana.map((kana) => kana.char).join(" ")}
-      </p>
+      {/* Preview of exactly what will be practiced, one section per selected group */}
+      <div className="min-h-16 space-y-6">
+        {selected.size === 0 && (
+          <p className="text-sm text-muted-foreground">Select at least one group to start.</p>
+        )}
+        {KANA_GROUPS.filter((group) => selected.has(group.id)).map((group) => {
+          const groupKana = selectedKana.filter((kana) => kana.group === group.id)
+          return (
+            <section key={group.id} aria-label={`${group.label} characters`}>
+              <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                {group.label} <span className="font-normal">· {groupKana.length}</span>
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-4">
+                {groupKana.map((kana) => (
+                  // Fixed min width keeps the columns even, so the rows read like a chart
+                  <li key={kana.char} className="flex min-w-12 flex-col items-center">
+                    <span className="font-jp text-2xl leading-tight">{kana.char}</span>
+                    <span className="mt-1 text-sm text-muted-foreground">{kana.romaji[0]}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        })}
+      </div>
 
       <div className="flex items-center justify-between gap-4 border-t pt-6">
         <p className="text-sm text-muted-foreground" aria-live="polite">
