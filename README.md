@@ -1,11 +1,13 @@
 # Language Learning App
 
-A full-stack flashcard app for learning Japanese, built around **FSRS**, the modern
-spaced repetition algorithm also available in Anki. It schedules each card for review
-just before you're likely to forget it.
+A full-stack app for learning Japanese. It combines kana practice in the browser with
+flashcards scheduled by **FSRS**, the modern spaced repetition algorithm also available
+in Anki, which schedules each card for review just before you're likely to forget it.
 
-> **Status:** in active development. The backend API (accounts, decks, cards and FSRS
-> reviews) is complete and tested. The React frontend is next.
+> **Status:** in active development.
+> - **Working now:** hiragana and katakana practice in the web app, and the complete,
+>   tested backend API (accounts, decks, cards and FSRS reviews).
+> - **Next:** the flashcard and kanji screens, which connect the web app to the API.
 
 ## Why I'm building it
 
@@ -17,7 +19,18 @@ each card. I use it for my own studying.
 
 ## Features
 
-### Done
+### Done: web app
+- **Hiragana and katakana practice.** Choose the groups to practice (main kana,
+  dakuten, combinations, or all), with a chart of the selected characters and their
+  romaji. Characters come one at a time in random order and you type the romaji.
+  Alternative spellings are accepted (shi/si, tsu/tu, ji/zi and so on). Correct
+  answers move on automatically; wrong ones show the answer.
+- **Practice summary.** Score, the kana you missed, and a "Practice missed only"
+  round to drill exactly those.
+- **Responsive layout.** A sidebar on desktop becomes a bottom tab bar on phones.
+- **Light and dark mode,** following the system setting or chosen manually.
+
+### Done: backend API
 - **FSRS spaced repetition.** Reviews are scheduled with the open-source
   [FSRS](https://github.com/open-spaced-repetition/py-fsrs) algorithm, aiming for
   90% recall. Progress is tracked per user, so everyone can study the same shared decks.
@@ -30,9 +43,8 @@ each card. I use it for my own studying.
 - **Tested.** 69 pytest tests that run against a separate PostgreSQL test database.
 
 ### Planned
-- React frontend for studying and browsing decks
+- Flashcard screens in the web app: login, deck list and review sessions
 - Default Japanese starter decks
-- Hiragana and katakana practice
 - Kanji practice for the ~2,000 most important characters
 - Custom decks for each user
 - Per-deck and account settings (desired retention, daily limits)
@@ -43,7 +55,7 @@ each card. I use it for my own studying.
 
 | Area | Technologies |
 |---|---|
-| Frontend | React 19, TypeScript, Tailwind CSS, Vite |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, React Router |
 | Backend | Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2 |
 | Database | PostgreSQL 16, Alembic migrations |
 | Auth | JWT (PyJWT), Argon2 password hashing (pwdlib) |
@@ -79,16 +91,30 @@ docker compose exec backend alembic upgrade head
 
 | Service | URL |
 |---|---|
+| Web app (kana practice) | http://localhost:5173 |
 | API docs (Swagger) | http://localhost:8000/docs |
-| Frontend | http://localhost:5173 |
 
 To generate a `SECRET_KEY`, run:
 `python3 -c "import secrets; print(secrets.token_hex(32))"`
 
+### Common commands
+
+A `Makefile` wraps the usual Docker, Alembic and test commands. Run `make` to list them all.
+
+| Command | What it does |
+|---|---|
+| `make up` / `make down` | Start or stop all services |
+| `make build` | Rebuild images after changing dependencies |
+| `make logs s=backend` | Follow the logs of one service |
+| `make migrate` | Apply database migrations |
+| `make migration m="..."` | Generate a migration from model changes |
+| `make test` | Run the backend tests |
+| `make psql` | Open a database prompt |
+
 ### Running the tests
 
 ```bash
-docker compose exec backend pytest
+make test
 ```
 
 The tests use a separate `db_test` database, which is created automatically, so
@@ -123,6 +149,15 @@ backend/
 │   └── services/   # FSRS scheduling
 ├── alembic/        # database migrations
 └── tests/          # pytest suite
-frontend/           # React + TypeScript (in progress)
+frontend/
+└── src/
+    ├── components/
+    │   ├── kana/   # kana practice: setup, session and summary screens
+    │   ├── layout/ # top bar, sidebar and bottom tabs
+    │   └── ui/     # shadcn/ui components
+    ├── data/       # kana characters and accepted romaji
+    ├── lib/        # navigation, shuffle and answer checking
+    └── pages/      # one component per route
 docker-compose.yml
+Makefile            # shortcuts for common commands
 ```
