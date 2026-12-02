@@ -3,8 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Language Learning</title>
+    <script>
+      // Apply dark mode before React loads, so dark-mode users don't see a white flash.
+      // Must match THEME_STORAGE_KEY and the logic in src/components/theme/theme-provider.tsx
+      try {
+        const theme = localStorage.getItem("theme")
+        const isDark =
+          theme === "dark" ||
+          (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        document.documentElement.classList.toggle("dark", isDark)
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
