@@ -20,8 +20,8 @@ export function ProfileMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-lg" aria-label="Profile and settings">
-          <CircleUser className="size-5" />
+        <Button variant="ghost" size="icon-lg" aria-label="Profile and settings" className="size-12">
+          <CircleUser className="size-7" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
