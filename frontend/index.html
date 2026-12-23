@@ -8,13 +8,17 @@
     <script>
       // Apply dark mode before React loads, so dark-mode users don't see a white flash.
       // Must match THEME_STORAGE_KEY and the logic in src/components/theme/theme-provider.tsx
+      // Dark is the default when nothing (or nothing valid) is stored.
       try {
         const theme = localStorage.getItem("theme")
         const isDark =
-          theme === "dark" ||
-          (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          theme === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+            : theme !== "light"
         document.documentElement.classList.toggle("dark", isDark)
-      } catch {}
+      } catch {
+        document.documentElement.classList.add("dark")
+      }
     </script>
   </head>
   <body>

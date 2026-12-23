@@ -9,9 +9,9 @@ function readStoredTheme(): Theme {
       return stored
     }
   } catch {
-    // Storage can be blocked (e.g. private browsing); fall back to the OS setting
+    // Storage can be blocked (e.g. private browsing); fall back to the default
   }
-  return "system"
+  return "dark"
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
